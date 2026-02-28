@@ -33,7 +33,7 @@
 pip install -r requirements.txt
 ```
 
-可在虚拟环境里进行的。
+可在虚拟环境里进行。
 
 ### 3. 配置 Claude Desktop
 
@@ -59,7 +59,7 @@ pip install -r requirements.txt
 }
 ```
 
-*注意：如用虚拟环境，“python”需要替换为虚拟环境路径下的python；路径需要"\\",否则识别出错。
+*注意：如用虚拟环境，“python”需要替换为虚拟环境路径下的python；路径需要双斜杠,否则识别出错。
 
 ### 4. 配置 Cursor
 
