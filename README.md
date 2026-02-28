@@ -1,6 +1,14 @@
 # flomo MCP Server
 
-让 Claude Desktop、Cursor 等支持 MCP 协议的 AI 客户端，直接把对话内容写入你的 flomo 笔记。
+让 Claude Desktop、Cursor 等支持 MCP 协议的 AI 客户端，直接把对话内容写入 flomo 笔记。
+
+目前支持 MCP 的主流客户端有：
+
+  Claude Desktop
+  Cursor
+  Cline（VSCode 插件）
+  Continue
+  Zed
 
 ## 功能
 
@@ -15,7 +23,7 @@
 
 ### 1. 获取 flomo webhook URL
 
-登录 flomo → 右上角头像 → [API](https://flomoapp.com/mine?source=incoming_webhook) → 复制你的专属 webhook URL。
+登录 flomo → 右上角头像 → [API](https://flomoapp.com/mine?source=incoming_webhook) → 复制 webhook URL。
 
 格式类似：`https://flomoapp.com/iwh/Mxxxxxx/xxxxxxxxxx/`
 
@@ -24,6 +32,8 @@
 ```bash
 pip install -r requirements.txt
 ```
+
+可在虚拟环境里进行的。
 
 ### 3. 配置 Claude Desktop
 
@@ -37,8 +47,10 @@ pip install -r requirements.txt
 {
   "mcpServers": {
     "flomo": {
-      "command": "python",
-      "args": ["C:/你的路径/flomo-mcp/server.py"],
+      "command": "D:\\flomo-mcp\\venv\\Scripts\\python.exe",
+      "args": [
+        "D:\\flomo-mcp\\server.py"
+      ],
       "env": {
         "FLOMO_API_URL": "https://flomoapp.com/iwh/Mxxxxxx/xxxxxxxxxx/"
       }
@@ -46,6 +58,8 @@ pip install -r requirements.txt
   }
 }
 ```
+
+*注意：如用虚拟环境，“python”需要替换为虚拟环境路径下的python；路径需要"\\",否则识别出错。
 
 ### 4. 配置 Cursor
 
